@@ -217,3 +217,58 @@ Code for each style is in `../code/<folder>/`; private fonts, logo and photos ar
 **Build plan**
 - Render the opener frames from `opener.py` straight into the video's frame loop, so the transition is drawn frame by frame.
 - Do not crossfade a separate mp4.
+
+---
+
+## 7. Videos 6–9 (29 Nov): what each used and the new styles
+
+**Video 6 «خطبة مسجد دار القرآن»: S4 «الخطاب» (vertical variant).**
+- **Code:** `../code/video6-khutbah/q6.py`.
+- **Framing:** a 675-px window around the preacher, ×1.6; the lattice continues above and below as a soft darkened reflection.
+- **Clearance:** per-frame clearance from his head and raised hand comes from `occ.json` (background subtraction).
+- **The oath:** in bronze with diacritics, a star hairline and a sheen.
+- **Outro:** type B, silent.
+
+### Style S6 «حديث الليل»: a long conversation from a low-res fixed camera (Video 7)
+- **Code:** `../code/video7-hamalat-alquran/` (`q7.py`, `lines7.py` = editable wording, `assemble7.py` = full video and excerpts).
+- **Use for:**
+  - Two (or more) people talking for minutes in one take.
+  - Low resolution (640×360).
+  - The owner also wants short excerpts.
+- **Picture:**
+  - The whole 16:9 frame as one window (y 904–1512), so nobody is cropped out.
+  - Background: the same cabin blurred and tinted navy, plus the archive ground.
+  - Speaker-aware framing: slow reframe toward whoever speaks, plus a 5 % lighting lean.
+  - A name tag only where the name is spoken («أبو فاروق»).
+  - The camera holds still on the sober passages (self-criticism).
+- **Inserted photo:** lifted out of the footage with before/after median plates, gain-matched on a ring. Presented as a framed archival card with no name.
+- **Text:**
+  - Everything sits above the window, so nothing can touch a face.
+  - Captions: Hail, phrase by phrase, word by word.
+  - Phrase splitter: punctuation, feature gaps, best pause; GLUE pairs and noun+adjective / construct penalties.
+  - 10 featured moments in the upper zone, each with its own motion: line of light, progression, verse descending with light, rise/sink pair, engraved mask, letter assembly, depth arrival.
+- **Delivery:**
+  - Two-pass encode to ~27 MB, so the file can be sent in chat; hqdn3d removes the render grain before encoding.
+  - Excerpts are cut from the render parts, each with its own cover and an xfade into the brand intro.
+
+### Style S7 «صوت صغير»: a child, bright outdoor handheld (Video 8)
+- **Code:** `../code/video8-bint-saber/` (`stab8.py` = background-only camera path, `q8.py`).
+- **Stabilisation:** LK flow on the background with the girl masked, a similarity path smoothed with sigma 8, 20 % of the shake kept. The framing anchor is clamped so no fill appears at the sides.
+- **Text on a bright scene:**
+  - Deep navy with a soft ivory halo.
+  - Key words in antique gold with a navy hairline edge.
+  - All text above her head; her gestures lead the timing.
+- **Motifs, one per gesture:**
+  - A gold line the words rise from.
+  - Words settling to rest.
+  - Topographic contour lines, masked to stay above her head.
+  - An embroidery band of diamonds in her dress colours.
+  - The last word with extrusion depth, rising with the fist.
+- **Outro B:** the brand rings are luminance-keyed over the open picture, then the cross-fade.
+
+### Style S8 «التفصيلة ثم الكشف»: a short statement with a detail → reveal cut (Video 9)
+- **Code:** `../code/video9-qaat-aldirasa/` (`q9.py`, `check2.py` = face/text clearance that accounts for text width).
+- **The cut:** a bronze focus frame forms around the detail, then expands to the group at the cut.
+- **Contrast through structure:** «قاعات الدراسة» sits inside ruled lines; on «إلى» the lines open outward and «الجبهات» lands from depth.
+- **The list:** each word gets its own shape: horizon line, wave, rising slopes.
+- **Credit:** a neutral «المصدر: المقطع المتداول» when the uploader may not be the producer.
