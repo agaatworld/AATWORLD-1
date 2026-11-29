@@ -196,7 +196,7 @@
     if ((m = /^(?:exhibition|event)-([\w-]+)$/.exec(h))) return { v: "exhibition", id: m[1], nav: "exhibitions" };
     if ((m = /^flip(560)?(?:-(\d+))?$/.exec(h))) return { v: "flip", old: !!m[1], page: m[2] ? +m[2] : 1, nav: "magazine" };
     if (/^request-/.test(h)) return { v: "contact", nav: "contact" };
-    var simple = { home: "", magazine: "magazine", articles: "articles", news: "news", modern: "products", exhibitions: "exhibitions", club: "club", about: "about", advertise: "advertise", contact: "contact", privacy: "" };
+    var simple = { home: "", magazine: "magazine", articles: "articles", news: "news", videos: "videos", modern: "products", exhibitions: "exhibitions", club: "club", about: "about", advertise: "advertise", contact: "contact", privacy: "" };
     if (Object.prototype.hasOwnProperty.call(simple, h)) return { v: h, nav: simple[h] };
     return { v: "404", nav: "" };
   }

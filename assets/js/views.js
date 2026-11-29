@@ -11,6 +11,7 @@
   function newsCards(skip, max) { return newsList().filter(function (p) { return p[1] !== skip; }).slice(0, max || 999).map(function (p) { return U.newsCard(p[0], p[1]); }).join(""); }
   function paras(list) {
     return (list || []).map(function (p) {
+      if (/^img:/.test(p)) return '<figure class="rd-fig"><img src="' + esc(img(p.slice(4).trim())) + '" alt="" loading="lazy"></figure>';
       if (/^##\s*/.test(p)) return '<h2 class="h3">' + esc(p.replace(/^##\s*/, "")) + "</h2>";
       if (/^[•\-]\s*/.test(p)) return '<p class="bullet">' + esc(p.replace(/^[•\-]\s*/, "")) + "</p>";
       return "<p>" + esc(p) + "</p>";
@@ -332,6 +333,15 @@
   function privacy() { return { title: t("privacy_title"), html: U.pageHead([[t("home"), "home"], [t("privacy_title")]], t("privacy_title"), "") + sec("", '<div class="prose">' + t("x_privacy").split("|").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>") }; }
   function notFound() { return { title: t("nf_title"), html: U.pageHead([[t("home"), "home"]], t("nf_title"), t("nf_lead")) + sec("", '<div class="row"><a class="btn btn-red" href="#home">' + t("home") + "</a></div>") }; }
 
+  /* videos: picture + play button; the YouTube player is loaded only when the visitor presses play (main.js "vid") */
+  function vidCard(v) {
+    var ttl = L(v.title), yt = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id) + (v.start ? "&t=" + v.start + "s" : "");
+    return '<figure class="vc"><button type="button" class="vc-p" data-act="vid" data-id="' + esc(v.id) + '" data-start="' + (+v.start || 0) + '" aria-label="' + esc(t("vid_play") + ": " + ttl) + '"><img src="' + esc(img("vid/" + v.id + ".jpg")) + '" alt="" loading="lazy"><span class="vc-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>' +
+      '<figcaption><b>' + esc(ttl) + '</b><a href="' + esc(yt) + '" target="_blank" rel="noopener noreferrer">' + esc(t("vid_yt")) + "</a></figcaption></figure>";
+  }
+  function videos() {
+    return { title: t("nav_videos"), html: U.pageHead([[t("home"), "home"], [t("nav_videos")]], t("vid_title"), "") + sec("", '<div class="vg">' + (W.AAT_VIDEOS || []).map(vidCard).join("") + "</div>") };
+  }
   function view(r) {
     switch (r.v) {
       case "home": return home();
@@ -342,7 +352,7 @@
       case "modern": return r.id === undefined ? modernList() : modern(r.id);
       case "product": return product(r.id, r.k);
       case "industry": return industry(r.id);
-      case "articles": return A.state.lang === "ar" ? articles() : newsPage(); case "news": return newsPage();
+      case "articles": return A.state.lang === "ar" ? articles() : newsPage(); case "news": return newsPage(); case "videos": return videos();
       case "article": return article(r.id);
       case "newsitem": return newsItem(r.id);
       case "exhibitions": return exhibitions();

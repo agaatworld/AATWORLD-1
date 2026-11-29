@@ -416,6 +416,7 @@
       else if (act === "lang") { A.setLang(a.getAttribute("data-lang")); A.store.set("lang3", A.state.lang); chrome(); render(true); }
       else if (act === "menu") { var mn = $("#mnav"); mn.hidden = !mn.hidden; a.setAttribute("aria-expanded", String(!mn.hidden)); }
       else if (act === "sl") sliderGo(+a.getAttribute("data-i"));
+      else if (act === "vid") { var vf = doc.createElement("iframe"), vs = +a.getAttribute("data-start") || 0; vf.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(a.getAttribute("data-id")) + "?autoplay=1&rel=0" + (vs ? "&start=" + vs : ""); vf.title = a.getAttribute("aria-label"); vf.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; vf.allowFullscreen = true; vf.className = "vc-f"; a.parentNode.replaceChild(vf, a); }
       else if (act === "fb") { e.stopPropagation(); fbGo(+a.getAttribute("data-d")); }
       else if (act === "hs") { e.stopPropagation(); hsOpen(+a.getAttribute("data-k")); }
       else if (act === "zoom") zoomOpen(a.getAttribute("src"), a.getAttribute("alt"));

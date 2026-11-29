@@ -21,7 +21,7 @@
   }
   function logo(h) { if (A.mag && A.mag.logoHTML) return A.mag.logoHTML(h); return '<img src="' + img("logo.png") + '" alt="AAT, Ideas For Business" width="' + Math.round(h * 3) + '" height="' + h + '">'; }
 
-  var NAV = [["magazine", "nav_magazine"], ["articles", "ar_nav"], ["exhibitions", "nav_exhibitions"], ["products", "nav_products"], ["club", "nav_membership"], ["about", "nav_about"], ["contact", "nav_contact"]];
+  var NAV = [["magazine", "nav_magazine"], ["articles", "ar_nav"], ["videos", "nav_videos"], ["exhibitions", "nav_exhibitions"], ["products", "nav_products"], ["club", "nav_membership"], ["about", "nav_about"], ["contact", "nav_contact"]];
   var NEWS_W = { en: "News", ar: "الأخبار", "zh-TW": "新聞", "zh-CN": "新闻", ms: "Berita" };
   /* Arabic has Articles and News; every other language has News only */
   function navList() { var ar = A.state.lang === "ar", out = []; NAV.forEach(function (n) { if (n[0] === "articles") { if (ar) out.push(n); out.push(["news", "@news"]); } else out.push(n); }); return out; }

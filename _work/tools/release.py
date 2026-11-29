@@ -6,7 +6,8 @@
    - magazine PDF           -> rebuilt from the flipbook, link gets ?v=35
    - _release/aat-update-35.zip with the site files (never _work, never WordPress)"""
 import datetime, os, re, subprocess, sys, zipfile
-N = int(sys.argv[1]); root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(root)
+# options: --no-pdf (the magazine did not change: skip rebuilding its PDF), any other argument = extra file or folder to put in the zip (new pictures)
+N = int(sys.argv[1]); NOPDF = '--no-pdf' in sys.argv; EXTRA = [a for a in sys.argv[2:] if not a.startswith('--')]; root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(root)
 today = datetime.date.today().isoformat()
 open('version.txt', 'w').write('AAT update %d - %s\n' % (N, today))
 h = open('index.html', encoding='utf-8').read()
@@ -17,13 +18,15 @@ suffix = chr(ord(cur.group(2)[-1]) + 1) if cur.group(1) == stamp and cur.group(2
 h = h.replace(old, '?v=' + stamp + suffix); open('index.html', 'w', encoding='utf-8').write(h)
 c = open('assets/js/config.js', encoding='utf-8').read()
 c = re.sub(r'window\.AAT_UPDATE = \d+;', 'window.AAT_UPDATE = %d;' % N, c); open('assets/js/config.js', 'w', encoding='utf-8').write(c)
-subprocess.run(['node', '_work/tools/mag_pdf.js'], check=True)
-subprocess.run(['python3', '_work/tools/mag_pdf.py'], check=True)  # flipbook pictures (for the check)
-subprocess.run(['node', '_work/tools/mag_pdf_text.js'], check=True)    # real-text PDF
-subprocess.run(['python3', '_work/tools/mag_pdf_best.py'], check=True) # pictures only where the text print differs
+if not NOPDF:
+    subprocess.run(['node', '_work/tools/mag_pdf.js'], check=True)
+    subprocess.run(['python3', '_work/tools/mag_pdf.py'], check=True)  # flipbook pictures (for the check)
+    subprocess.run(['node', '_work/tools/mag_pdf_text.js'], check=True)    # real-text PDF
+    subprocess.run(['python3', '_work/tools/mag_pdf_best.py'], check=True) # pictures only where the text print differs
 fs = ['index.html', 'version.txt', 'issue560/index.html', 'issue560/AAT-560-October-2026.pdf', 'members/list.php', 'members/hidden.json', 'api/subscribe.php']
-for d in ['assets/css', 'assets/js', 'assets/img/apps']:
+for d in ['assets/css', 'assets/js', 'assets/img/apps'] + [e for e in EXTRA if os.path.isdir(e)]:
     for r, _, f in os.walk(d): fs += [os.path.join(r, x) for x in f]
+fs += [e for e in EXTRA if os.path.isfile(e)]
 os.makedirs('_release', exist_ok=True)
 # two zips: the site (small) and the magazine PDF alone (big), so each can be sent in chat (limit ~30 MB); both extract into public_html
 site = [f for f in fs if not f.endswith('.pdf')]
