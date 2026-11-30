@@ -1,0 +1,97 @@
+/* RENT ROBOTS - two-page A4 magazine advertisement
+   Artboard = A4 trim 210x297mm + 3mm bleed each side = 216x303mm.
+   Safe area: 12mm from trim on outer/top/bottom edges, 15mm on the binding edge.
+   Spacing unit: 4mm.  Grid: 12 columns, 4mm gutters inside the safe area. */
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-300.ttf);font-weight:300}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-400.ttf);font-weight:400}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-500.ttf);font-weight:500}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-600.ttf);font-weight:600}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-700.ttf);font-weight:700}
+@font-face{font-family:"Poppins";src:url(../fonts/Poppins-400.ttf);font-weight:400}
+@font-face{font-family:"Poppins";src:url(../fonts/Poppins-500.ttf);font-weight:500}
+@font-face{font-family:"Poppins";src:url(../fonts/Poppins-600.ttf);font-weight:600}
+@font-face{font-family:"Poppins";src:url(../fonts/Poppins-700.ttf);font-weight:700}
+@font-face{font-family:"Roboto Mono";src:url(../fonts/RobotoMono-600.ttf);font-weight:600}
+
+:root{
+  --ink:#121417; --graphite:#353B43; --grey:#5F656C; --rule:#CFD2CC;
+  --paper:#F6F5F1; --tile:#FFFFFF; --green:#0CA94B; --green-deep:#00852C; --green-tint:#E3F3E9;
+}
+@page{size:216mm 303mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#8a8d90}
+body{font-family:"Plex Arabic",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:216mm;height:303mm;position:relative;overflow:hidden;background:var(--paper);direction:rtl}
+.lat{font-family:"Poppins",sans-serif;direction:ltr;unicode-bidi:isolate}
+.abs{position:absolute}
+.logo{direction:ltr}
+.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.logo text{font-family:"Roboto Mono",monospace}
+
+/* ---------- PAGE 1 ---------- */
+/* vertical rhythm (mm from top of artboard): logo/descriptor 15 · headline 36 · EN +4 · subhead +6 · hero 98-248 · caption 251 · band 256 */
+.p1{background:linear-gradient(180deg,#F7F6F2 0%,#F1F0EC 60%,#E3E3DE 71%,#ECECE8 86%)}
+.p1 .logo{top:15mm;right:15mm;width:60mm}
+.p1 .desc{top:15.2mm;left:18mm;text-align:left;font-size:9pt;line-height:1.5;color:var(--grey);font-weight:500}
+.p1 .desc .lat{font-size:7.6pt;letter-spacing:.14em;font-weight:600;display:block;margin-top:.6mm}
+.p1 .head{top:36mm;right:15mm;left:18mm}
+.p1 h1{font-size:47pt;line-height:1.2;font-weight:700;letter-spacing:-.005em;white-space:nowrap}
+.p1 h1 .g{color:var(--green)}
+.p1 .en{font-size:11pt;letter-spacing:.12em;font-weight:600;color:var(--graphite);margin-top:4mm;text-align:right}
+.p1 .sub{font-size:15pt;line-height:1.6;font-weight:400;color:var(--graphite);margin-top:6mm}
+.floor-shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(18,20,23,.38),rgba(18,20,23,.14) 55%,rgba(18,20,23,0))}
+.hero{position:absolute;display:block}
+.p1 .cap{top:251mm;left:18mm;font-size:8pt;font-weight:500;color:var(--grey);letter-spacing:.04em;direction:ltr}
+.p1 .band{left:0;right:0;bottom:0;height:47mm;background:var(--ink);color:#fff}
+.band .bar{position:absolute;top:0;right:0;width:58mm;height:1.6mm;background:var(--green)}
+.p1 .band .inner{position:absolute;top:1.6mm;bottom:3mm;right:15mm;left:18mm;display:flex;justify-content:space-between;align-items:center}
+.p1 .band .col{display:flex;flex-direction:column;gap:2.6mm}
+.p1 .band .rp b{display:block;font-size:27pt;line-height:1.1;font-weight:700}
+.p1 .band .rp .lat{display:block;font-size:9.5pt;letter-spacing:.16em;font-weight:600;color:var(--green);text-align:right}
+.p1 .band .tag{font-size:12.5pt;line-height:1.4;color:#E8EAE6;text-align:left}
+.p1 .band .web{font-size:13pt;font-weight:600;color:#fff;letter-spacing:.02em;text-align:left}
+.p1 .band .web i{font-style:normal;color:var(--green)}
+
+/* ---------- PAGE 2 ---------- */
+/* rhythm: head 15 · EN +2 · sub +4 · sectors +4 · families (label +3 · tile · name +2 · text +0.8) gap 5 · services · band */
+.p2 .logo{top:15.5mm;left:15mm;width:46mm}
+.flow{position:absolute;top:15mm;right:18mm;left:15mm}
+.p2 .head{width:auto}
+.p2 h2{font-size:29pt;line-height:1.15;font-weight:700}
+.p2 .en{font-size:9.5pt;letter-spacing:.13em;font-weight:600;color:var(--green-deep);margin-top:2mm;text-align:right}
+.p2 .sub{font-size:12pt;line-height:1.55;color:var(--graphite);margin-top:4mm}
+.ind{font-size:11pt;font-weight:600;color:var(--green-deep);display:flex;gap:3mm;align-items:baseline;white-space:nowrap;margin:4mm 0 6mm}
+.ind .k{color:var(--grey);font-weight:500}
+.fam{margin-bottom:5mm}
+.fam .lbl{display:flex;align-items:baseline;gap:3mm;border-bottom:.3mm solid var(--rule);padding-bottom:1.4mm;margin-bottom:3mm}
+.fam .lbl b{font-size:12.5pt;font-weight:700}
+.fam .lbl .lat{font-size:7.8pt;letter-spacing:.14em;font-weight:600;color:var(--grey)}
+.fam .lbl .dot{width:2.2mm;height:2.2mm;background:var(--green);align-self:center}
+.row{display:grid;gap:4mm}
+.cols5{grid-template-columns:repeat(5,1fr)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.split .row{grid-template-columns:1fr 1fr}
+.card .ph{height:22mm;background:var(--tile);border-radius:1.6mm;display:flex;align-items:center;justify-content:center;padding:1.6mm}
+.card .ph img{max-width:100%;max-height:100%;object-fit:contain}
+.card .nm{font-family:"Poppins",sans-serif;direction:ltr;unicode-bidi:isolate;font-weight:600;font-size:10.2pt;line-height:1.2;margin-top:2mm;text-align:right;white-space:nowrap}
+.card .ds{font-size:9.6pt;line-height:1.32;min-height:8.9mm;color:var(--graphite);margin-top:.8mm}
+.svc{margin-top:0}
+.svc h3{font-size:14pt;font-weight:700;line-height:1.3}
+.svc h3 .lat{font-size:7.8pt;letter-spacing:.13em;color:var(--green-deep);font-weight:600;margin-right:3mm}
+.svc ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm 4mm;margin-top:3mm}
+.svc li{font-size:10.5pt;line-height:1.35;font-weight:500;padding-right:3.6mm;position:relative}
+.svc li:before{content:"";position:absolute;right:0;top:1.9mm;width:1.8mm;height:1.8mm;background:var(--green)}
+.p2 .band{left:0;right:0;bottom:0;height:52mm;background:var(--ink);color:#fff}
+.p2 .band .inner{position:absolute;top:9mm;bottom:15mm;right:18mm;left:15mm;display:flex;flex-direction:column;justify-content:space-between}
+.p2 .band .top{display:flex;justify-content:space-between;align-items:flex-start}
+.cta .q{font-size:12pt;line-height:1.45;color:#D9DCD7}
+.cta b{display:block;font-size:22pt;line-height:1.2;font-weight:700;color:var(--green);margin-top:1.4mm}
+.cta .lat{display:block;font-size:8.6pt;letter-spacing:.14em;font-weight:600;color:#fff;margin-top:1.4mm;text-align:right}
+.contact{direction:ltr;text-align:left;font-family:"Poppins",sans-serif}
+.contact .co{font-size:8.6pt;letter-spacing:.16em;font-weight:600;color:var(--green)}
+.contact .tel,.contact .web{font-size:14pt;font-weight:600;line-height:1.35}
+.contact .tel{margin-top:1.2mm}
+.contact .mail{font-size:10.5pt;font-weight:500;color:#E8EAE6;margin-top:.4mm}
+.contact .k{display:inline-block;width:6mm;color:var(--green);font-weight:600;font-size:8pt}
+.adr{direction:ltr;text-align:left;font-family:"Poppins",sans-serif;font-size:9.6pt;color:#C9CDC7;border-top:.3mm solid #3A3F46;padding-top:2.6mm}
+.adr .k{display:inline-block;width:6mm;color:var(--green);font-weight:600;font-size:8pt}
