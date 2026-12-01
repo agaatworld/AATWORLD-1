@@ -1,0 +1,9 @@
+# Public repository: no client files, manufacturer photos, fonts supplied under licence, or print files
+design/img/
+out/
+FINAL/
+report/hires2/
+report/*.png
+fonts/*Bukra*
+fonts/*DIN*
+*.zip

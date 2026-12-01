@@ -1,0 +1,115 @@
+/* ALTKAMUL ROBOTICS - Arabic company publication
+   A4 portrait 210x297 trim, 3 mm bleed (artboard 216x303). RTL book: page 1 is a right-hand page.
+   Odd pages: binding on the LEFT.  Even pages: binding on the RIGHT.
+   Margins from trim: top 18 · bottom 22 · outer 16 · inner (binding) 20.  Spacing unit 4 mm.
+   FONTS: --f-display = 29LT Bukra (client to supply) · --f-text = DIN Next LT Arabic (client to supply).
+   Until the files arrive the interim stand-ins below are used; swapping is these two lines only. */
+@font-face{font-family:"Readex Pro";src:url(../fonts/ReadexPro-300.ttf);font-weight:300}
+@font-face{font-family:"Readex Pro";src:url(../fonts/ReadexPro-400.ttf);font-weight:400}
+@font-face{font-family:"Readex Pro";src:url(../fonts/ReadexPro-500.ttf);font-weight:500}
+@font-face{font-family:"Readex Pro";src:url(../fonts/ReadexPro-600.ttf);font-weight:600}
+@font-face{font-family:"Readex Pro";src:url(../fonts/ReadexPro-700.ttf);font-weight:700}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-400.ttf);font-weight:400}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-500.ttf);font-weight:500}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-600.ttf);font-weight:600}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-700.ttf);font-weight:700}
+:root{
+  --f-display:"Readex Pro";      /* -> "29LT Bukra" */
+  --f-text:"Plex Arabic";        /* -> "DIN Next LT Arabic" */
+  --porcelain:#F7F5F0;  /* 60 % */
+  --mist:#E8EDF0;       /* 30 % */
+  --orange:#F97218;     /* 10 % spot */
+  --ink:#292C31;        /* typographic ink */
+  --ink2:rgba(41,44,49,.74); --hair:rgba(41,44,49,.16);
+}
+@page{size:216mm 303mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#9aa0a5}
+body{font-family:var(--f-text),sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-kerning:normal}
+.page{width:216mm;height:303mm;position:relative;overflow:hidden;background:var(--porcelain);direction:rtl;break-after:page}
+.trim{position:absolute;left:3mm;top:3mm;width:210mm;height:297mm}
+.a{position:absolute}
+.lat{direction:ltr;unicode-bidi:isolate}
+.L{font-family:var(--f-display);direction:ltr;unicode-bidi:isolate}
+.o{color:var(--orange)}
+
+/* ---------- running header / footer ---------- */
+.hdr{position:absolute;top:9mm;height:5mm;display:flex;align-items:center;gap:4mm;font-size:7.6pt;color:var(--ink2)}
+.hdr .nav{display:flex;gap:2.4mm;font-family:var(--f-display);font-weight:500;direction:ltr}
+.hdr .nav span{color:rgba(41,44,49,.32)} .hdr .nav span.on{color:var(--orange)}
+.hdr .sec{font-weight:500}
+.ftr{position:absolute;bottom:10mm;height:6mm;display:flex;align-items:center;gap:3mm;font-size:7.6pt;color:var(--ink2)}
+.ftr .pn{font-family:var(--f-display);font-weight:600;font-size:10pt;color:var(--ink)}
+.ftr .tick{width:5mm;height:.5mm;background:var(--orange)}
+.ftr .brand{font-family:var(--f-display);letter-spacing:.18em;font-size:6.6pt;font-weight:500;direction:ltr}
+.odd .hdr{right:16mm} .even .hdr{left:16mm;flex-direction:row-reverse}
+.odd .ftr{right:16mm} .even .ftr{left:16mm;flex-direction:row-reverse}
+.rule-top{position:absolute;top:15.5mm;height:.25mm;background:var(--hair)}
+.odd .rule-top{right:16mm;left:20mm} .even .rule-top{left:16mm;right:20mm}
+
+/* ---------- section opener ---------- */
+.sec-open{position:absolute;display:flex;align-items:flex-end;gap:5mm}
+.sec-open .num{font-family:var(--f-display);font-weight:300;font-size:58pt;line-height:.82;color:var(--ink);direction:ltr}
+.sec-open .bar{width:.3mm;align-self:stretch;background:var(--orange)}
+.sec-open .t{font-family:var(--f-display);font-weight:600;font-size:21pt;line-height:1.25}
+.sec-open .e{font-family:var(--f-display);font-weight:500;font-size:7.4pt;letter-spacing:.2em;color:var(--ink2);margin-top:1.6mm;direction:ltr;text-align:right}
+
+/* ---------- product typography ---------- */
+.pnum{display:flex;align-items:center;gap:2.4mm;font-family:var(--f-display);font-weight:600;font-size:10pt;color:var(--orange);direction:rtl}
+.pnum i{display:block;width:10mm;height:.35mm;background:var(--orange)}
+.pname{font-family:var(--f-display);font-weight:600;line-height:1.05;direction:ltr;text-align:right;letter-spacing:-.01em;margin-top:3mm;white-space:nowrap}
+.ptitle{font-family:var(--f-display);font-weight:500;font-size:13pt;line-height:1.45;color:var(--ink2);margin-top:2.4mm}
+.psub{font-family:var(--f-display);font-weight:500;font-size:15.5pt;line-height:1.5;margin-top:4mm}
+.psub::before{content:"";display:block;width:8mm;height:.35mm;background:var(--orange);margin-bottom:3.2mm}
+.body{margin-top:4.6mm}
+.body p{font-size:11.5pt;line-height:1.9;font-weight:400;text-align:right}
+.body p+p{margin-top:3.2mm}
+.body p b{font-weight:600}
+.cap{font-family:var(--f-display);font-weight:500;font-size:7pt;letter-spacing:.18em;color:var(--ink2);direction:ltr}
+
+/* ---------- image fields ---------- */
+.field{position:absolute;background:linear-gradient(180deg,var(--mist) 0%,#EDF0F1 62%,var(--porcelain) 100%)}
+.field.chamf{clip-path:polygon(0 0,calc(100% - 14mm) 0,100% 14mm,100% 100%,14mm 100%,0 calc(100% - 14mm))}
+.field.chamf-r{clip-path:polygon(14mm 0,100% 0,100% calc(100% - 14mm),calc(100% - 14mm) 100%,0 100%,0 14mm)}
+.mark{position:absolute;width:3mm;height:3mm}
+.mark::before,.mark::after{content:"";position:absolute;background:rgba(41,44,49,.42)}
+.mark::before{left:1.4mm;top:0;width:.2mm;height:3mm} .mark::after{top:1.4mm;left:0;height:.2mm;width:3mm}
+.dim{position:absolute;width:.2mm;background:rgba(41,44,49,.35)}
+.dim::before,.dim::after{content:"";position:absolute;left:-1.2mm;width:2.6mm;height:.2mm;background:rgba(41,44,49,.5)}
+.dim::before{top:0} .dim::after{bottom:0}
+.dots{position:absolute;height:.9mm;background-image:radial-gradient(circle,var(--orange) .38mm,transparent .42mm);background-size:3mm .9mm;background-repeat:repeat-x;opacity:.9}
+.grid-dots{position:absolute;background-image:radial-gradient(circle,rgba(41,44,49,.22) .18mm,transparent .22mm);background-size:5mm 5mm}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(41,44,49,.34),rgba(41,44,49,.12) 58%,rgba(41,44,49,0))}
+img.p{position:absolute;display:block}
+.mult{mix-blend-mode:multiply}
+
+/* ---------- cover ---------- */
+.cover .logo{position:absolute;top:16mm;right:16mm;width:44mm}
+.cover .co{font-family:var(--f-display);font-weight:500;font-size:15pt;color:var(--ink)}
+.cover h1{font-family:var(--f-display);font-weight:700;font-size:40pt;line-height:1.22;letter-spacing:-.005em;margin-top:5mm}
+.cover .tag{font-size:12.5pt;line-height:1.7;color:var(--ink2);margin-top:6mm}
+.cover .cats{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.cover .cats div{font-family:var(--f-display);font-size:9.2pt;font-weight:500;line-height:1.4;border-top:.25mm solid var(--hair);padding-top:2.4mm}
+.cover .cats b{display:block;color:var(--orange);font-weight:600;font-size:9pt;direction:ltr;text-align:right;margin-bottom:.8mm}
+
+/* ---------- intro ---------- */
+.lead{font-family:var(--f-display);font-weight:600;font-size:25pt;line-height:1.45}
+.lead2{font-family:var(--f-display);font-weight:400;font-size:14.5pt;line-height:1.85;color:var(--ink);margin-top:7mm}
+.toc{position:absolute;background:var(--mist)}
+.toc h4{font-family:var(--f-display);font-weight:500;font-size:7.4pt;letter-spacing:.2em;color:var(--ink2);direction:ltr;text-align:right}
+.toc .s{display:grid;grid-template-columns:12mm 1fr;gap:0 3mm;margin-top:6mm;padding-top:3.4mm;border-top:.25mm solid rgba(41,44,49,.22)}
+.toc .s .n{font-family:var(--f-display);font-weight:600;font-size:15pt;color:var(--orange);direction:ltr;text-align:right;line-height:1.1}
+.toc .s .st{font-family:var(--f-display);font-weight:600;font-size:12pt;line-height:1.35}
+.toc .s ul{list-style:none;grid-column:2;margin-top:2mm}
+.toc .s li{display:flex;justify-content:space-between;font-size:10pt;line-height:1.75;color:var(--ink)}
+.toc .s li span:last-child{font-family:var(--f-display);font-weight:500;color:var(--ink2);direction:ltr}
+
+/* ---------- back cover ---------- */
+.back .logo{position:absolute;width:62mm;left:74mm;top:52mm}
+.back .id{position:absolute;left:0;right:0;top:128mm;text-align:center}
+.back .id .ar{font-family:var(--f-display);font-weight:600;font-size:22pt}
+.back .id .en{font-family:var(--f-display);font-weight:500;font-size:9pt;letter-spacing:.3em;color:var(--ink2);margin-top:3mm;direction:ltr}
+.back .contact{position:absolute;left:16mm;right:20mm;bottom:22mm;background:var(--mist);padding:9mm 10mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm 10mm;direction:ltr}
+.back .contact div{font-family:var(--f-display);font-size:11pt;font-weight:500;line-height:1.45}
+.back .contact small{display:block;font-size:6.8pt;letter-spacing:.2em;color:var(--orange);font-weight:600;margin-bottom:1mm}
+.back .contact .wide{grid-column:1/3;font-size:10pt}
