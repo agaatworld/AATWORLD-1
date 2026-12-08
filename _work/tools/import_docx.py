@@ -57,7 +57,8 @@ def build(item):
     for i, (t, s) in enumerate(rest):
         for k, v in item.get('fix', {}).items(): t = t.replace(k, v)
         nxt = rest[i + 1][0] if i + 1 < len(rest) else None
-        if t in item.get('heads', []) or heading(t, s, nxt): body.append('## ' + t.rstrip(':'))
+        if t.startswith('بقلم'): body.append(t)
+        elif t in item.get('heads', []) or heading(t, s, nxt): body.append('## ' + t.rstrip(':'))
         elif t.endswith(END) or t.endswith(':') or len(t) < 40 or re.search(r'[A-Za-z0-9]$', t): body.append(t)
         else: body.append(t + '.')                     # a body paragraph without a full stop gets one
     # contact lines "label:" + value on one line

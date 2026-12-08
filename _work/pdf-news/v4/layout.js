@@ -12,7 +12,8 @@ window.addEventListener('load', function () {
   function iso(t, ar) {
     t = String(t); if (!ar) return esc(t);
     var re = /[A-Za-z+][A-Za-z0-9 .,&'’()\/+:@_-]*[A-Za-z0-9).]/g, out = '', last = 0, m;
-    while ((m = re.exec(t))) { out += esc(t.slice(last, m.index)) + '<bdi dir="ltr" class="lt">' + esc(m[0]) + '</bdi>'; last = re.lastIndex; }
+    while ((m = re.exec(t))) { var run = m[0]; while (/\.$/.test(run) && run.length > 2 || /\)$/.test(run) && (run.match(/\(/g) || []).length < (run.match(/\)/g) || []).length) run = run.slice(0, -1);   /* a closing bracket that opens in the Arabic text stays outside */
+      out += esc(t.slice(last, m.index)) + '<bdi dir="ltr" class="lt">' + esc(run) + '</bdi>'; last = m.index + run.length; re.lastIndex = last; }
     return out + esc(t.slice(last));
   }
   function node(h) { var d = document.createElement('div'); d.innerHTML = h; return d.firstChild; }
@@ -39,6 +40,7 @@ window.addEventListener('load', function () {
   function para(t, ar, end) {
     if (t.indexOf('## ') === 0) return '<h3>' + iso(t.slice(3), ar) + '</h3>';
     if (/^بقلم/.test(t)) return '<p class="by">' + iso(t, ar) + '</p>';
+    if (ar && /^(العنوان|البريد|موقع|Email|E-mail|www\.|https?:)/.test(t) || ar && (t.match(/[A-Za-z]/g) || []).length > 0.5 * (t.match(/[A-Za-z\u0621-\u064A]/g) || [1]).length) return '<p class="ct' + (end ? ' endp' : '') + '">' + iso(t, ar) + '</p>';
     return '<p' + (end ? ' class="endp"' : '') + '>' + iso(t, ar) + '</p>';
   }
   /* split the paragraph html so that as many words as possible stay in the container */
@@ -204,6 +206,7 @@ window.addEventListener('load', function () {
   function finish(pg, last, art) {
     if (!last) return;
     pg.querySelector('.body').style.columnFill = 'balance';
+    if (!fits(pg)) pg.querySelector('.body').style.columnFill = '';   /* a full page: balancing would push the last lines out */
     growFig(pg);
     if (gapOf(pg) > 150) widen(pg);
     if (art && gapOf(pg) > 100) quote(pg, art);
@@ -217,13 +220,23 @@ window.addEventListener('load', function () {
 
   var arPool = D.arNews.slice(), enPool = D.enNews.slice();
   var wideN = 0;
+  var lastPg = null;
   D.arts.forEach(function (a) {
     if (!a.titleInImg && a.ratio >= 1.55) a.banner = (wideN++ % 2 === 1);
-    var pg = newPage('ar'), bl = a.body.map(function (p, j) { return para(p, true, j === a.body.length - 1); });
-    head(pg, a, true, true, bl);
+    var mk = function () { return a.body.map(function (p, j) { return para(p, true, j === a.body.length - 1); }); }, bl = mk(), pg = null;
+    /* the page before is less than 60 % full: this article starts on it, under a red rule */
+    if (lastPg && gapOf(lastPg) > 400) {
+      var lb = lastPg.querySelector('.body'), mark = lb.children.length, old = [lb.style.columnFill, lb.style.lineHeight, lb.style.getPropertyValue('--ps')];
+      lb.style.columnFill = ''; lb.style.lineHeight = ''; lb.style.setProperty('--ps', '6px');
+      lb.appendChild(node('<div class="sep"></div>')); head(lastPg, a, true, true, bl);
+      if (fits(lastPg)) pg = lastPg;
+      else { while (lb.children.length > mark) lb.removeChild(lb.lastElementChild); lb.style.columnFill = old[0]; lb.style.lineHeight = old[1]; lb.style.setProperty('--ps', old[2]); bl = mk(); }
+    }
+    if (!pg) { pg = newPage('ar'); head(pg, a, true, true, bl); }
     pg = pour(pg, bl, 'ar');
+    var prevPg = pg.previousElementSibling; pullBack(pg); if (!pg.parentNode) pg = prevPg;
     fillWith(pg, arPool, true, true);
-    finish(pg, true, a);
+    finish(pg, true, a); lastPg = pg;
   });
   /* news pages: whole items first; when the next item does not fit whole, it starts in the space left and runs on to the next page */
   function newsPages(pool, lang) {
@@ -272,6 +285,14 @@ window.addEventListener('load', function () {
     var lo = base, hi = base + 0.25;
     function setLH(v) { body.style.lineHeight = v; pg.querySelectorAll('.hd .fr').forEach(function (f) { f.style.lineHeight = base; }); }
     setLH(hi); if (!ok()) { for (var i = 0; i < 10; i++) { var mm = (lo + hi) / 2; setLH(mm); if (ok()) lo = mm; else hi = mm; } setLH(lo); }
+  });
+  /* last safety check: a page whose text runs outside its frame gets unbalanced columns, then slightly closer lines */
+  [].forEach.call(document.querySelectorAll('.pg'), function (pg) {
+    if (fits(pg)) return;
+    var body = pg.querySelector('.body'); body.style.columnFill = ''; if (fits(pg)) return;
+    var base = pg.classList.contains('ar') ? 1.72 : 1.5;
+    body.style.setProperty('--ps', '6px');
+    for (var lh = base; lh >= base - 0.2 && !fits(pg); lh -= 0.02) body.style.lineHeight = lh;
   });
   /* ـ (kashida) fills the justified Arabic lines instead of wide gaps between the words */
   var JOIN = 'بتثجحخسشصضطظعغفقكلمنهيئىـ', LET = /[\u0621-\u064A]/, HAR = /[\u064B-\u0652\u0670]/;
@@ -337,7 +358,7 @@ window.addEventListener('load', function () {
   }
   if (!/nok/.test(location.search)) [].forEach.call(document.querySelectorAll('.pg'), function (pg) {
     var en = pg.classList.contains('en');
-    var ps = [].slice.call(pg.querySelectorAll('.body p:not(.by), .hd .fr p')), keep = ps.map(function (p) { return p.innerHTML; });
+    var ps = [].slice.call(pg.querySelectorAll('.body p:not(.by):not(.ct), .hd .fr p:not(.ct)')), keep = ps.map(function (p) { return p.innerHTML; });
     if (!ps.length) return;
     var m = document.createElement('span'); m.textContent = 'ــــــــــ'; ps[0].appendChild(m); var tw = m.getBoundingClientRect().width / 10; ps[0].removeChild(m);
     var ok0 = fits(pg);

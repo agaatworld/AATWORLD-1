@@ -64,3 +64,8 @@ html, body { margin: 0; padding: 0; background: #888; }
 .body p.sp { text-align-last: justify; }
 .en .body p { hyphens: auto; }
 .pg .fb .ur b { font-weight: 700; }
+
+/* contact lines (addresses, e-mail, web): never stretched */
+.body p.ct, .hd .fr p.ct { text-align: start; text-align-last: start; break-inside: avoid; }
+/* the next article starts on the same page under this rule */
+.body .sep { column-span: all; height: 0; border-top: 3px solid var(--red); margin: 16px 0 14px; }

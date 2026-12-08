@@ -763,3 +763,6 @@ html, body, html.mz-bgon, html.mz-bgon body { background: var(--bg, #FBFAF8) !im
   #hdr .hd-ind { display: none; }
   #hdr .hd-nav a[aria-current="page"] { text-decoration: underline 3px var(--red, #D21F26); text-underline-offset: 9px; }
 }
+/* mostly-English lines inside Arabic articles: own direction, kept on the reading side */
+.prose p.lat { unicode-bidi: plaintext; }
+[dir="rtl"] .prose p.lat { text-align: right; }

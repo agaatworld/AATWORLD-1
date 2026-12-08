@@ -14,6 +14,9 @@
       if (/^img:/.test(p)) return '<figure class="rd-fig"><img src="' + esc(img(p.slice(4).trim())) + '" alt="" loading="lazy"></figure>';
       if (/^##\s*/.test(p)) return '<h2 class="h3">' + esc(p.replace(/^##\s*/, "")) + "</h2>";
       if (/^[•\-]\s*/.test(p)) return '<p class="bullet">' + esc(p.replace(/^[•\-]\s*/, "")) + "</p>";
+      /* a line that is mostly English inside Arabic text (company name, address): its own direction, so "(NAME CO., LTD.)" keeps its brackets and full stop in place */
+      var lat = (p.match(/[A-Za-z]/g) || []).length, arb = (p.match(/[\u0621-\u064A]/g) || []).length;
+      if (lat > 3 * arb && lat > 6) return '<p class="lat">' + esc(p) + "</p>";
       return "<p>" + esc(p) + "</p>";
     }).join("");
   }
