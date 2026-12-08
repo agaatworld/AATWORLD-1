@@ -339,8 +339,8 @@
   /* videos: picture + play button; the YouTube player is loaded only when the visitor presses play (main.js "vid") */
   function vidCard(v) {
     var ttl = L(v.title), yt = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id) + (v.start ? "&t=" + v.start + "s" : "");
-    return '<figure class="vc"><button type="button" class="vc-p" data-act="vid" data-id="' + esc(v.id) + '" data-start="' + (+v.start || 0) + '" aria-label="' + esc(t("vid_play") + ": " + ttl) + '"><img src="' + esc(img("vid/" + v.id + ".jpg")) + '" alt="" loading="lazy"><span class="vc-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>' +
-      '<figcaption><b>' + esc(ttl) + '</b><a href="' + esc(yt) + '" target="_blank" rel="noopener noreferrer">' + esc(t("vid_yt")) + "</a></figcaption></figure>";
+    return '<figure class="vc"><button type="button" class="vc-p" data-act="vid" data-id="' + esc(v.id) + '"' + (v.file ? ' data-file="' + esc(v.file) + '"' : "") + ' data-start="' + (+v.start || 0) + '" aria-label="' + esc(t("vid_play") + ": " + ttl) + '"><img src="' + esc(img("vid/" + v.id + ".jpg")) + '" alt="" loading="lazy"><span class="vc-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>' +
+      '<figcaption><b>' + esc(ttl) + '</b>' + (v.file ? "" : '<a href="' + esc(yt) + '" target="_blank" rel="noopener noreferrer">' + esc(t("vid_yt")) + "</a>") + "</figcaption></figure>";
   }
   function videos() {
     return { title: t("nav_videos"), html: U.pageHead([[t("home"), "home"], [t("nav_videos")]], t("vid_title"), "") + sec("", '<div class="vg">' + (W.AAT_VIDEOS || []).map(vidCard).join("") + "</div>") };

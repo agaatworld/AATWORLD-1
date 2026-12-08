@@ -416,6 +416,7 @@
       else if (act === "lang") { A.setLang(a.getAttribute("data-lang")); A.store.set("lang3", A.state.lang); chrome(); render(true); }
       else if (act === "menu") { var mn = $("#mnav"); mn.hidden = !mn.hidden; a.setAttribute("aria-expanded", String(!mn.hidden)); }
       else if (act === "sl") sliderGo(+a.getAttribute("data-i"));
+      else if (act === "vid" && a.getAttribute("data-file")) { var vv = doc.createElement("video"); vv.src = a.getAttribute("data-file") + (+a.getAttribute("data-start") ? "#t=" + a.getAttribute("data-start") : ""); vv.controls = true; vv.autoplay = true; vv.playsInline = true; vv.preload = "auto"; vv.poster = (a.querySelector("img") || {}).src || ""; vv.className = "vc-f"; vv.setAttribute("aria-label", a.getAttribute("aria-label")); a.parentNode.replaceChild(vv, a); vv.play && vv.play().catch(function () {}); }
       else if (act === "vid") { var vf = doc.createElement("iframe"), vs = +a.getAttribute("data-start") || 0; vf.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(a.getAttribute("data-id")) + "?autoplay=1&rel=0" + (vs ? "&start=" + vs : ""); vf.title = a.getAttribute("aria-label"); vf.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; vf.allowFullscreen = true; vf.className = "vc-f"; a.parentNode.replaceChild(vf, a); }
       else if (act === "fb") { e.stopPropagation(); fbGo(+a.getAttribute("data-d")); }
       else if (act === "hs") { e.stopPropagation(); hsOpen(+a.getAttribute("data-k")); }

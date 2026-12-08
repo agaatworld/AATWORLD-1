@@ -1,10 +1,11 @@
-/* Videos page (#videos): YouTube videos chosen by the owner, newest first.
-   id = YouTube video id, start = seconds to start from, picture = assets/img/vid/<id>.jpg (saved from YouTube). */
+/* Videos page (#videos): videos chosen by the owner.
+   id = YouTube video id, start = seconds to start from, picture = assets/img/vid/<id>.jpg (saved from YouTube).
+   file = our own copy (music removed, owner 30 Nov 2026) in assets/video/ - played on the site instead of YouTube. */
 window.AAT_VIDEOS = [
-  { id: "XoAK8SuHalo", title: { ar: "أفران شمسية مجانية مصنوعة في أفغانستان للطبخ", en: "Free solar ovens made in Afghanistan for cooking" } },
-  { id: "aqDpH1NzT4w", title: { ar: "قفزة نفطية كبيرة: أفغانستان تنتج 3000 طن نفط يومياً", en: "A big leap in oil: Afghanistan produces 3,000 tonnes of oil a day" } },
-  { id: "nXeR5-8L3Ws", title: { ar: "ثورة صناعية في هرات: 1300 مصنع يغيّرون أفغانستان", en: "Industrial revolution in Herat: 1,300 factories changing Afghanistan" } },
-  { id: "y4vRbvuJGWI", start: 25, title: { ar: "ماكينة صنع الزلابية", en: "Dumpling-making machine (ANKO, Taiwan)" } }
+  { id: "XoAK8SuHalo", file: "assets/video/XoAK8SuHalo.mp4", title: { ar: "أفران شمسية مجانية مصنوعة في أفغانستان للطبخ", en: "Free solar ovens made in Afghanistan for cooking" } },
+  { id: "aqDpH1NzT4w", file: "assets/video/aqDpH1NzT4w.mp4", title: { ar: "قفزة نفطية كبيرة: أفغانستان تنتج 3000 طن نفط يومياً", en: "A big leap in oil: Afghanistan produces 3,000 tonnes of oil a day" } },
+  { id: "nXeR5-8L3Ws", file: "assets/video/nXeR5-8L3Ws.mp4", title: { ar: "ثورة صناعية في هرات: 1300 مصنع يغيّرون أفغانستان", en: "Industrial revolution in Herat: 1,300 factories changing Afghanistan" } },
+  { id: "y4vRbvuJGWI", file: "assets/video/y4vRbvuJGWI.mp4", title: { ar: "ماكينة صنع الزلابية", en: "Dumpling-making machine (ANKO, Taiwan)" } }
 ];
 (function (I) {
   if (!I) return;
